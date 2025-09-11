@@ -7,7 +7,7 @@ class LinkedList:
     def __init__(self):
         self.head = None
 
-    def contains(self, name):
+    def name_checker(self, name):
         current = self.head
         while current:
             if current.name == name:
@@ -16,8 +16,8 @@ class LinkedList:
         return False
 
     def add_front(self, name):
-        if self.contains(name):
-            print(f"{name} is already in the waitlist.")
+        if self.name_checker(name):
+            print(f"{name} is already on the list.")
             return False
         new_node = Node(name)
         new_node.next = self.head
@@ -25,7 +25,7 @@ class LinkedList:
         return True
 
     def add_end(self, name):
-        if self.contains(name):
+        if self.name_checker(name):
             print(f"{name} is already in the waitlist.")
             return False
         new_node = Node(name)
