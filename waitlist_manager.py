@@ -7,54 +7,46 @@ class LinkedList:
     def __init__(self):
         self.head = None
 
-    def name_checker(self, name):
-        current = self.head
-        while current:
-            if current.name == name:
-                return True
-            current = current.next
-        return False
-
     def add_front(self, name):
-        if self.name_checker(name):
-            print(f"{name} is already on the list.")
-            return False
         new_node = Node(name)
         new_node.next = self.head
         self.head = new_node
-        return True
 
     def add_end(self, name):
-        if self.name_checker(name):
-            print(f"{name} is already in the waitlist.")
-            return False
         new_node = Node(name)
         if not self.head:
             self.head = new_node
-            return True
+            return f"{name} added to the end of the waitlist"
+
         current = self.head
         while current.next:
             current = current.next
         current.next = new_node
-        return True
+        return f"{name} added to the end of the waitlist"
 
     def remove(self, name):
         if not self.head:
-            return False
+            return f"{name} not found"
+
         if self.head.name == name:
             self.head = self.head.next
-            return True
+            return f"{name} removed from the waitlist"
+
         current = self.head
         while current.next and current.next.name != name:
             current = current.next
+
         if current.next:
             current.next = current.next.next
-            return True
-        return False
+            return f"{name} removed from the waitlist"
+        return f"{name} not found"
 
     def print_list(self):
         if not self.head:
+            print("The waitlist is empty")
             return
+
+        print("Current waitlist:")
         current = self.head
         while current:
             print(f"** {current.name} **")
@@ -62,8 +54,9 @@ class LinkedList:
 
 def waitlist_generator():
     waitlist = LinkedList()
+
     while True:
-        print("\n--- Waitlist Manager ---")
+        print("\n** Waitlist Manager **")
         print("1. Add customer to front")
         print("2. Add customer to end")
         print("3. Remove customer by name")
@@ -75,19 +68,14 @@ def waitlist_generator():
         if choice == "1":
             name = input("Enter customer name to add to front: ")
             waitlist.add_front(name)
-
         elif choice == "2":
             name = input("Enter customer name to add to end: ")
-            waitlist.add_end(name)
-
+            print(waitlist.add_end(name))
         elif choice == "3":
             name = input("Enter customer name to remove: ")
-            waitlist.remove(name)
-            
+            print(waitlist.remove(name))
         elif choice == "4":
-            print("Current waitlist:")
             waitlist.print_list()
-
         elif choice == "5":
             print("Exiting waitlist manager.")
             break
